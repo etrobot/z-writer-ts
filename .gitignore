@@ -22,3 +22,5 @@ dist
 /public/build
 
 .tanstack
+.dev.vars
+wrangler.toml

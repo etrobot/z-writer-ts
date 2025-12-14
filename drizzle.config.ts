@@ -1,5 +1,4 @@
 import type { Config } from "drizzle-kit";
-import { env } from "~/env/server";
 
 export default {
   out: "./drizzle",
@@ -7,9 +6,13 @@ export default {
   breakpoints: true,
   verbose: true,
   strict: true,
-  dialect: "postgresql",
+  dialect: "sqlite",
   casing: "snake_case",
+  driver: "d1-http",
   dbCredentials: {
-    url: env.DATABASE_URL,
+    accountId: process.env.CLOUDFLARE_ACCOUNT_ID!,
+    databaseId:  process.env.DATABASE_ID!,
+    token: process.env.CLOUDFLARE_API_TOKEN!,
   },
 } satisfies Config;
+

@@ -14,9 +14,17 @@ import { Route as authPagesRouteRouteImport } from './routes/(auth-pages)/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authPagesSignupRouteImport } from './routes/(auth-pages)/signup'
 import { Route as authPagesLoginRouteImport } from './routes/(auth-pages)/login'
+import { Route as authenticatedEditorRouteRouteImport } from './routes/(authenticated)/editor/route'
 import { Route as authenticatedDashboardRouteRouteImport } from './routes/(authenticated)/dashboard/route'
 import { Route as authenticatedDashboardIndexRouteImport } from './routes/(authenticated)/dashboard/index'
+import { Route as ApiMdxSearchRouteImport } from './routes/api/mdx/search'
+import { Route as ApiMdxMoveRouteImport } from './routes/api/mdx/move'
+import { Route as ApiMdxFoldersRouteImport } from './routes/api/mdx/folders'
+import { Route as ApiMdxFilesRouteImport } from './routes/api/mdx/files'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiAuthSignOutActionRouteImport } from './routes/api/auth/sign-out/$action'
+import { Route as ApiAuthSignInActionRouteImport } from './routes/api/auth/sign-in/$action'
+import { Route as ApiAuthCallbackProviderRouteImport } from './routes/api/auth/callback/$provider'
 
 const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
   id: '/(authenticated)',
@@ -41,6 +49,12 @@ const authPagesLoginRoute = authPagesLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => authPagesRouteRoute,
 } as any)
+const authenticatedEditorRouteRoute =
+  authenticatedEditorRouteRouteImport.update({
+    id: '/editor',
+    path: '/editor',
+    getParentRoute: () => authenticatedRouteRoute,
+  } as any)
 const authenticatedDashboardRouteRoute =
   authenticatedDashboardRouteRouteImport.update({
     id: '/dashboard',
@@ -53,26 +67,77 @@ const authenticatedDashboardIndexRoute =
     path: '/',
     getParentRoute: () => authenticatedDashboardRouteRoute,
   } as any)
+const ApiMdxSearchRoute = ApiMdxSearchRouteImport.update({
+  id: '/api/mdx/search',
+  path: '/api/mdx/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMdxMoveRoute = ApiMdxMoveRouteImport.update({
+  id: '/api/mdx/move',
+  path: '/api/mdx/move',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMdxFoldersRoute = ApiMdxFoldersRouteImport.update({
+  id: '/api/mdx/folders',
+  path: '/api/mdx/folders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMdxFilesRoute = ApiMdxFilesRouteImport.update({
+  id: '/api/mdx/files',
+  path: '/api/mdx/files',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSignOutActionRoute = ApiAuthSignOutActionRouteImport.update({
+  id: '/api/auth/sign-out/$action',
+  path: '/api/auth/sign-out/$action',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSignInActionRoute = ApiAuthSignInActionRouteImport.update({
+  id: '/api/auth/sign-in/$action',
+  path: '/api/auth/sign-in/$action',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthCallbackProviderRoute = ApiAuthCallbackProviderRouteImport.update({
+  id: '/api/auth/callback/$provider',
+  path: '/api/auth/callback/$provider',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
+  '/editor': typeof authenticatedEditorRouteRoute
   '/login': typeof authPagesLoginRoute
   '/signup': typeof authPagesSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/mdx/files': typeof ApiMdxFilesRoute
+  '/api/mdx/folders': typeof ApiMdxFoldersRoute
+  '/api/mdx/move': typeof ApiMdxMoveRoute
+  '/api/mdx/search': typeof ApiMdxSearchRoute
   '/dashboard/': typeof authenticatedDashboardIndexRoute
+  '/api/auth/callback/$provider': typeof ApiAuthCallbackProviderRoute
+  '/api/auth/sign-in/$action': typeof ApiAuthSignInActionRoute
+  '/api/auth/sign-out/$action': typeof ApiAuthSignOutActionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/editor': typeof authenticatedEditorRouteRoute
   '/login': typeof authPagesLoginRoute
   '/signup': typeof authPagesSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/mdx/files': typeof ApiMdxFilesRoute
+  '/api/mdx/folders': typeof ApiMdxFoldersRoute
+  '/api/mdx/move': typeof ApiMdxMoveRoute
+  '/api/mdx/search': typeof ApiMdxSearchRoute
   '/dashboard': typeof authenticatedDashboardIndexRoute
+  '/api/auth/callback/$provider': typeof ApiAuthCallbackProviderRoute
+  '/api/auth/sign-in/$action': typeof ApiAuthSignInActionRoute
+  '/api/auth/sign-out/$action': typeof ApiAuthSignOutActionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,32 +145,69 @@ export interface FileRoutesById {
   '/(auth-pages)': typeof authPagesRouteRouteWithChildren
   '/(authenticated)': typeof authenticatedRouteRouteWithChildren
   '/(authenticated)/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
+  '/(authenticated)/editor': typeof authenticatedEditorRouteRoute
   '/(auth-pages)/login': typeof authPagesLoginRoute
   '/(auth-pages)/signup': typeof authPagesSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/mdx/files': typeof ApiMdxFilesRoute
+  '/api/mdx/folders': typeof ApiMdxFoldersRoute
+  '/api/mdx/move': typeof ApiMdxMoveRoute
+  '/api/mdx/search': typeof ApiMdxSearchRoute
   '/(authenticated)/dashboard/': typeof authenticatedDashboardIndexRoute
+  '/api/auth/callback/$provider': typeof ApiAuthCallbackProviderRoute
+  '/api/auth/sign-in/$action': typeof ApiAuthSignInActionRoute
+  '/api/auth/sign-out/$action': typeof ApiAuthSignOutActionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/editor'
     | '/login'
     | '/signup'
     | '/api/auth/$'
+    | '/api/mdx/files'
+    | '/api/mdx/folders'
+    | '/api/mdx/move'
+    | '/api/mdx/search'
     | '/dashboard/'
+    | '/api/auth/callback/$provider'
+    | '/api/auth/sign-in/$action'
+    | '/api/auth/sign-out/$action'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/signup' | '/api/auth/$' | '/dashboard'
+  to:
+    | '/'
+    | '/editor'
+    | '/login'
+    | '/signup'
+    | '/api/auth/$'
+    | '/api/mdx/files'
+    | '/api/mdx/folders'
+    | '/api/mdx/move'
+    | '/api/mdx/search'
+    | '/dashboard'
+    | '/api/auth/callback/$provider'
+    | '/api/auth/sign-in/$action'
+    | '/api/auth/sign-out/$action'
   id:
     | '__root__'
     | '/'
     | '/(auth-pages)'
     | '/(authenticated)'
     | '/(authenticated)/dashboard'
+    | '/(authenticated)/editor'
     | '/(auth-pages)/login'
     | '/(auth-pages)/signup'
     | '/api/auth/$'
+    | '/api/mdx/files'
+    | '/api/mdx/folders'
+    | '/api/mdx/move'
+    | '/api/mdx/search'
     | '/(authenticated)/dashboard/'
+    | '/api/auth/callback/$provider'
+    | '/api/auth/sign-in/$action'
+    | '/api/auth/sign-out/$action'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -113,6 +215,13 @@ export interface RootRouteChildren {
   authPagesRouteRoute: typeof authPagesRouteRouteWithChildren
   authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiMdxFilesRoute: typeof ApiMdxFilesRoute
+  ApiMdxFoldersRoute: typeof ApiMdxFoldersRoute
+  ApiMdxMoveRoute: typeof ApiMdxMoveRoute
+  ApiMdxSearchRoute: typeof ApiMdxSearchRoute
+  ApiAuthCallbackProviderRoute: typeof ApiAuthCallbackProviderRoute
+  ApiAuthSignInActionRoute: typeof ApiAuthSignInActionRoute
+  ApiAuthSignOutActionRoute: typeof ApiAuthSignOutActionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authPagesLoginRouteImport
       parentRoute: typeof authPagesRouteRoute
     }
+    '/(authenticated)/editor': {
+      id: '/(authenticated)/editor'
+      path: '/editor'
+      fullPath: '/editor'
+      preLoaderRoute: typeof authenticatedEditorRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
     '/(authenticated)/dashboard': {
       id: '/(authenticated)/dashboard'
       path: '/dashboard'
@@ -166,11 +282,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedDashboardIndexRouteImport
       parentRoute: typeof authenticatedDashboardRouteRoute
     }
+    '/api/mdx/search': {
+      id: '/api/mdx/search'
+      path: '/api/mdx/search'
+      fullPath: '/api/mdx/search'
+      preLoaderRoute: typeof ApiMdxSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mdx/move': {
+      id: '/api/mdx/move'
+      path: '/api/mdx/move'
+      fullPath: '/api/mdx/move'
+      preLoaderRoute: typeof ApiMdxMoveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mdx/folders': {
+      id: '/api/mdx/folders'
+      path: '/api/mdx/folders'
+      fullPath: '/api/mdx/folders'
+      preLoaderRoute: typeof ApiMdxFoldersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mdx/files': {
+      id: '/api/mdx/files'
+      path: '/api/mdx/files'
+      fullPath: '/api/mdx/files'
+      preLoaderRoute: typeof ApiMdxFilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/sign-out/$action': {
+      id: '/api/auth/sign-out/$action'
+      path: '/api/auth/sign-out/$action'
+      fullPath: '/api/auth/sign-out/$action'
+      preLoaderRoute: typeof ApiAuthSignOutActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/sign-in/$action': {
+      id: '/api/auth/sign-in/$action'
+      path: '/api/auth/sign-in/$action'
+      fullPath: '/api/auth/sign-in/$action'
+      preLoaderRoute: typeof ApiAuthSignInActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/callback/$provider': {
+      id: '/api/auth/callback/$provider'
+      path: '/api/auth/callback/$provider'
+      fullPath: '/api/auth/callback/$provider'
+      preLoaderRoute: typeof ApiAuthCallbackProviderRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -206,11 +371,13 @@ const authenticatedDashboardRouteRouteWithChildren =
 
 interface authenticatedRouteRouteChildren {
   authenticatedDashboardRouteRoute: typeof authenticatedDashboardRouteRouteWithChildren
+  authenticatedEditorRouteRoute: typeof authenticatedEditorRouteRoute
 }
 
 const authenticatedRouteRouteChildren: authenticatedRouteRouteChildren = {
   authenticatedDashboardRouteRoute:
     authenticatedDashboardRouteRouteWithChildren,
+  authenticatedEditorRouteRoute: authenticatedEditorRouteRoute,
 }
 
 const authenticatedRouteRouteWithChildren =
@@ -221,6 +388,13 @@ const rootRouteChildren: RootRouteChildren = {
   authPagesRouteRoute: authPagesRouteRouteWithChildren,
   authenticatedRouteRoute: authenticatedRouteRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiMdxFilesRoute: ApiMdxFilesRoute,
+  ApiMdxFoldersRoute: ApiMdxFoldersRoute,
+  ApiMdxMoveRoute: ApiMdxMoveRoute,
+  ApiMdxSearchRoute: ApiMdxSearchRoute,
+  ApiAuthCallbackProviderRoute: ApiAuthCallbackProviderRoute,
+  ApiAuthSignInActionRoute: ApiAuthSignInActionRoute,
+  ApiAuthSignOutActionRoute: ApiAuthSignOutActionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

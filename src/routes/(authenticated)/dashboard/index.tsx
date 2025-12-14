@@ -9,7 +9,7 @@ function DashboardIndex() {
   const { user } = Route.useRouteContext();
 
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="flex flex-col items-center gap-3">
       Dashboard index page
       <pre className="bg-card text-card-foreground rounded-md border p-1 text-xs">
         routes/(authenticated)dashboard/index.tsx
@@ -21,6 +21,7 @@ function DashboardIndex() {
         </pre>
       </div>
       <SignOutButton />
+      <a className="underline" href="/editor">Open MDX Editor</a>
     </div>
   );
 }

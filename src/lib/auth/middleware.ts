@@ -5,7 +5,7 @@ import {
   setResponseStatus,
 } from "@tanstack/react-start/server";
 import { auth } from "~/lib/auth/auth";
-
+import { env as cfEnv } from "cloudflare:workers";
 // https://tanstack.com/start/latest/docs/framework/react/guide/middleware
 // This is just an example middleware that you can modify and use in your server functions or routes.
 
@@ -13,8 +13,10 @@ import { auth } from "~/lib/auth/auth";
  * Middleware to force authentication on server requests (including server functions), and add the user to the context.
  */
 export const authMiddleware = createMiddleware().server(async ({ next }) => {
-  const session = await auth.api.getSession({
-    headers: getRequest().headers,
+  const req = getRequest() as any;
+  const env = cfEnv || (globalThis as any).Cloudflare?.env || req?.env || (globalThis as any).env || (globalThis as any).__env;
+  const session = await auth(env).api.getSession({
+    headers: req.headers,
     query: {
       // ensure session is fresh
       // https://www.better-auth.com/docs/concepts/session-management#session-caching

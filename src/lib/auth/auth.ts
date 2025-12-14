@@ -1,19 +1,21 @@
-import { createServerOnlyFn } from "@tanstack/react-start";
+// import { createServerOnlyFn } from "@tanstack/react-start";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { betterAuth } from "better-auth/minimal";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
-import { env } from "~/env/server";
-import { db } from "~/lib/db";
+import { getDb, type Env } from "~/lib/db";
 
-const getAuthConfig = createServerOnlyFn(() =>
+// function to create auth instance lazily
+const createAuth = (env?: any) =>
   betterAuth({
-    baseURL: env.VITE_BASE_URL,
-    telemetry: {
-      enabled: false,
-    },
-    database: drizzleAdapter(db, {
-      provider: "pg",
+   baseURL: env?.VITE_BASE_URL ?? "http://localhost:8787",
+   telemetry: {
+     enabled: false,
+   },
+   // Ensure secret is provided from Cloudflare bindings or process.env
+   secret: env?.BETTER_AUTH_SECRET ?? process.env.BETTER_AUTH_SECRET,
+    database: drizzleAdapter(getDb(env), {
+      provider: "sqlite",
     }),
 
     // https://www.better-auth.com/docs/integrations/tanstack#usage-tips
@@ -29,26 +31,21 @@ const getAuthConfig = createServerOnlyFn(() =>
 
     // https://www.better-auth.com/docs/concepts/oauth
     socialProviders: {
-      github: {
-        clientId: env.GITHUB_CLIENT_ID!,
-        clientSecret: env.GITHUB_CLIENT_SECRET!,
-      },
       google: {
-        clientId: env.GOOGLE_CLIENT_ID!,
-        clientSecret: env.GOOGLE_CLIENT_SECRET!,
+        clientId: env?.GOOGLE_CLIENT_ID ?? process.env.GOOGLE_CLIENT_ID,
+        clientSecret: env?.GOOGLE_CLIENT_SECRET ?? process.env.GOOGLE_CLIENT_SECRET,
       },
     },
 
-    // https://www.better-auth.com/docs/authentication/email-password
+    // Disable email/password login; only Google is allowed
     emailAndPassword: {
-      enabled: true,
+      enabled: false,
     },
 
     experimental: {
       // https://www.better-auth.com/docs/adapters/drizzle#joins-experimental
       joins: true,
     },
-  }),
-);
+  });
 
-export const auth = getAuthConfig();
+export const auth = (env?: any) => createAuth(env);

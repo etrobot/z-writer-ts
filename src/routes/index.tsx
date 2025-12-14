@@ -66,11 +66,11 @@ function UserAction() {
       <p>Welcome back, {user.name}!</p>
       <Button
         type="button"
-        render={<Link to="/dashboard" />}
+        render={<Link to="/editor" />}
         className="mb-2 w-fit"
         size="lg"
       >
-        Go to Dashboard
+        Open Editor
       </Button>
       <div className="text-center text-xs sm:text-sm">
         Session user:
